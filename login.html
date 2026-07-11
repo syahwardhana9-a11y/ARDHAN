@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk — Loket Sehat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="login-shell">
+      <!-- Panel visual kiri -->
+      <div class="login-visual texture-gauze">
+        <div class="deco-perf"></div>
+        <div class="deco-perf two"></div>
+
+        <div class="brand">
+          <span class="brand-mark">LS</span>
+          Loket Sehat
+        </div>
+
+        <div class="ticket-hero">
+          <span class="eyebrow">Sistem Antrian Puskesmas Digital</span>
+          <h1>Ambil nomor, bukan waktu tunggu.</h1>
+          <p class="sub">
+            Daftar antrian, jadwalkan kunjungan poli, dan pantau status layanan
+            puskesmas Anda — semua dari genggaman tangan.
+          </p>
+
+          <div class="live-counter">
+            <span class="num" id="liveCounterNum">B-118</span>
+            <div class="meta">
+              <span class="label"
+                ><span class="live-dot"></span>Sedang dipanggil</span
+              >
+              <span class="val">Loket Poli Umum</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot-note">
+          Melayani warga dengan antrian yang lebih tertib, transparan, dan bisa
+          dipantau kapan saja.
+        </div>
+      </div>
+
+      <!-- Panel form kanan -->
+      <div class="login-form-side">
+        <div class="login-card">
+          <span class="tag">Portal Pasien</span>
+          <h2>Masuk ke akun Anda</h2>
+          <p class="desc">
+            Gunakan NIK atau Nomor Rekam Medis yang terdaftar di puskesmas untuk
+            mengakses layanan antrian online.
+          </p>
+
+          <div class="form-error" id="loginError"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="nik">NIK / No. Rekam Medis</label>
+              <input
+                type="text"
+                id="nik"
+                placeholder="Contoh: 3578012345678900"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="password">Kata Sandi</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+              />
+              <span class="hint"
+                >Pasien baru? Kata sandi awal adalah tanggal lahir
+                (DDMMYYYY).</span
+              >
+            </div>
+
+            <div class="row-between">
+              <label class="checkline">
+                <input type="checkbox" id="rememberMe" />
+                Ingat saya
+              </label>
+              <a href="#" class="link-muted">Lupa sandi?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Masuk ke Dasbor
+            </button>
+          </form>
+
+          <div class="divider">atau</div>
+          <button type="button" id="fillDemo" class="btn btn-ghost btn-block">
+            Isi otomatis akun demo
+          </button>
+
+          <div class="demo-note">
+            <b>Mode demo:</b> data login tidak diverifikasi ke server sungguhan
+            — cukup isi kedua kolom (min. 4 karakter) atau gunakan tombol akun
+            demo untuk masuk ke dasbor.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

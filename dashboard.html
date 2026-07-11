@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dasbor — Loket Sehat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">LS</span>
+          Loket Sehat
+        </div>
+        <nav>
+          <a href="dashboard.html" class="active"
+            ><span class="icon">&#8962;</span> Dasbor</a
+          >
+          <a href="#" data-open-modal="modalAntrian"
+            ><span class="icon">&#127915;</span> Ambil Antrian</a
+          >
+          <a href="#" data-open-modal="modalBooking"
+            ><span class="icon">&#128197;</span> Booking Poli</a
+          >
+          <a href="#" data-open-modal="modalRiwayat"
+            ><span class="icon">&#128179;</span> Riwayat &amp; Bayar</a
+          >
+          <a href="login.html"><span class="icon">&#8617;</span> Keluar</a>
+        </nav>
+        <div class="side-footer">
+          UPT Puskesmas Kecamatan<br />
+          Senin–Sabtu, 07.30–14.00 WIB
+        </div>
+      </aside>
+
+      <!-- Konten utama -->
+      <main class="main">
+        <div class="topbar">
+          <div class="greet">
+            <span class="eyebrow">Selamat datang kembali</span>
+            <h1>Halo, <span id="greetName">Pasien</span> &#128075;</h1>
+          </div>
+          <div class="user-chip">
+            <div class="avatar js-avatar-initial">SW</div>
+            <div>
+              <div class="name" id="userChipName">Syah Wardhana</div>
+              <div class="role">Pasien Terdaftar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner status tiket aktif -->
+        <div class="status-banner">
+          <div class="left">
+            <span class="eyebrow">Status Antrian Anda</span>
+            <h2>Belum ada nomor antrian aktif</h2>
+            <p>
+              Ambil nomor antrian dari fitur di bawah untuk mulai memantau
+              posisi Anda secara langsung.
+            </p>
+          </div>
+          <div class="ticket-mini">
+            <div class="n" id="bannerTicketNum">—</div>
+            <div class="l" id="bannerTicketPoli">Belum ada tiket</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Fitur Utama</h3>
+          <span class="note">Tiga layanan yang paling sering Anda gunakan</span>
+        </div>
+
+        <div class="feature-grid">
+          <button
+            type="button"
+            class="feature-card c1"
+            data-open-modal="modalAntrian"
+          >
+            <span class="fnum">FITUR 01</span>
+            <span class="ficon">&#127915;</span>
+            <h4>Ambil Nomor Antrian</h4>
+            <p>
+              Pilih poli tujuan dan dapatkan tiket digital lengkap dengan
+              estimasi waktu tunggu secara langsung.
+            </p>
+            <span class="go">Ambil nomor &rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            class="feature-card c2"
+            data-open-modal="modalBooking"
+          >
+            <span class="fnum">FITUR 02</span>
+            <span class="ficon">&#128197;</span>
+            <h4>Booking Jadwal Poli</h4>
+            <p>
+              Jadwalkan kunjungan ke poli pilihan Anda pada slot waktu tertentu
+              tanpa perlu mengantre dari pagi.
+            </p>
+            <span class="go">Atur jadwal &rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            class="feature-card c3"
+            data-open-modal="modalRiwayat"
+          >
+            <span class="fnum">FITUR 03</span>
+            <span class="ficon">&#128179;</span>
+            <h4>Riwayat &amp; Pembayaran</h4>
+            <p>
+              Lihat riwayat kunjungan puskesmas dan selesaikan retribusi layanan
+              yang belum dibayar.
+            </p>
+            <span class="go">Lihat riwayat &rarr;</span>
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Riwayat Kunjungan Terbaru</h3>
+            <table class="riwayat">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Poli</th>
+                  <th>Biaya</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="riwayatBodyPreview">
+                <tr>
+                  <td>02 Jul 2026</td>
+                  <td>Poli Umum</td>
+                  <td>Rp 15.000</td>
+                  <td><span class="pill paid">Lunas</span></td>
+                </tr>
+                <tr>
+                  <td>18 Jun 2026</td>
+                  <td>Poli Gigi</td>
+                  <td>Rp 45.000</td>
+                  <td><span class="pill paid">Lunas</span></td>
+                </tr>
+                <tr>
+                  <td>29 Mei 2026</td>
+                  <td>Poli Umum</td>
+                  <td>Rp 15.000</td>
+                  <td><span class="pill unpaid">Belum bayar</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3>Tanya Cepat ke Nia</h3>
+            <div class="faq-list">
+              <div
+                class="faq-item js-faq-open"
+                data-question="Jam berapa puskesmas buka?"
+              >
+                Jam berapa puskesmas buka? <span>&rarr;</span>
+              </div>
+              <div
+                class="faq-item js-faq-open"
+                data-question="Berapa biaya periksa di poli umum?"
+              >
+                Berapa biaya periksa? <span>&rarr;</span>
+              </div>
+              <div
+                class="faq-item js-faq-open"
+                data-question="Bagaimana cara ambil nomor antrian?"
+              >
+                Cara ambil nomor antrian? <span>&rarr;</span>
+              </div>
+              <div
+                class="faq-item js-faq-open"
+                data-question="Apakah BPJS saya bisa dipakai?"
+              >
+                Apakah BPJS bisa dipakai? <span>&rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============ MODAL FITUR 1: AMBIL NOMOR ANTRIAN ============ -->
+    <div class="modal-overlay" id="modalAntrian">
+      <div class="modal">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <span class="tag">Fitur 01</span>
+        <h2>Ambil Nomor Antrian</h2>
+        <p class="desc">
+          Pilih poli tujuan kunjungan Anda hari ini. Nomor antrian dan estimasi
+          waktu tunggu akan muncul secara instan.
+        </p>
+
+        <div class="chip-select" id="poliChips"></div>
+
+        <div class="ticket-stub" id="ticketStub">
+          <span class="poli-label" id="stubPoliLabel">Poli Umum</span>
+          <div class="big-num" id="stubBigNum">A-000</div>
+          <div class="info-row">
+            <div>Antrian di depan<b id="stubAhead">—</b></div>
+            <div>Estimasi tunggu<b id="stubWait">—</b></div>
+          </div>
+          <div class="barcode"></div>
+        </div>
+
+        <button
+          type="button"
+          id="ambilNomorBtn"
+          class="btn btn-primary btn-block"
+          disabled
+        >
+          Ambil Nomor Antrian
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ MODAL FITUR 2: BOOKING JADWAL POLI ============ -->
+    <div class="modal-overlay" id="modalBooking">
+      <div class="modal">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <span class="tag">Fitur 02</span>
+        <h2>Booking Jadwal Poli</h2>
+        <p class="desc">
+          Pilih poli, tanggal, dan slot waktu kunjungan Anda. Anda tidak perlu
+          datang pagi-pagi dan mengantre di loket.
+        </p>
+
+        <div class="field">
+          <label for="bookingDate">Tanggal Kunjungan</label>
+          <input type="date" id="bookingDate" />
+        </div>
+
+        <div class="field">
+          <label>Pilih Poli</label>
+          <div class="chip-select" id="bookingPoliChips"></div>
+        </div>
+
+        <div class="field">
+          <label>Pilih Slot Waktu</label>
+          <div class="slot-grid" id="slotGrid"></div>
+        </div>
+
+        <div class="form-note">
+          Slot yang tercoret berarti sudah penuh dipesan pasien lain.
+        </div>
+
+        <button
+          type="button"
+          id="confirmBookingBtn"
+          class="btn btn-primary btn-block"
+          disabled
+        >
+          Konfirmasi Booking
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ MODAL FITUR 3: RIWAYAT & PEMBAYARAN ============ -->
+    <div class="modal-overlay" id="modalRiwayat">
+      <div class="modal">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <span class="tag">Fitur 03</span>
+        <h2>Riwayat &amp; Pembayaran</h2>
+        <p class="desc">
+          Daftar kunjungan puskesmas Anda beserta status retribusi layanan.
+        </p>
+
+        <table class="riwayat">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Poli</th>
+              <th>Biaya</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ TOAST NOTIFIKASI ============ -->
+    <div class="toast" id="toast">
+      <span class="dot"></span><span>Berhasil</span>
+    </div>
+
+    <!-- ============ CHATBOT WIDGET — NIA ============ -->
+    <button
+      class="chat-launcher"
+      id="chatLauncher"
+      aria-label="Buka chat dengan Nia"
+    >
+      &#128172;
+      <span class="ping"></span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <div class="bot-avatar">N</div>
+        <div class="who">
+          <div class="n">Nia — Asisten Puskesmas</div>
+          <div class="s">
+            <span class="live-dot"></span>Online, siap membantu
+          </div>
+        </div>
+        <button class="chat-close" id="chatCloseBtn" aria-label="Tutup chat">
+          &times;
+        </button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="msg bot">
+          Halo! Saya Nia, asisten AI puskesmas. Ada yang bisa saya bantu terkait
+          antrian, jadwal, atau biaya layanan?
+        </div>
+      </div>
+
+      <div class="chat-suggest">
+        <button type="button">Jam buka?</button>
+        <button type="button">Cara ambil antrian?</button>
+        <button type="button">Biaya periksa?</button>
+      </div>
+
+      <form class="chat-input-row" id="chatInputForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Tulis pertanyaan Anda..."
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Kirim pesan">&#10148;</button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
